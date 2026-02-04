@@ -11,12 +11,11 @@ const Home = () => {
             Colorful and interactive React application built with Bootstrap
           </p>
 
-          {/* Animation */}
           <div className="d-flex justify-content-center mb-4">
             <div className="spinner-border text-light" role="status" />
           </div>
 
-          <button className="btn btn-light btn-lg px-4 zoom-click">
+          <button className="btn btn-light btn-lg px-4 zoom-click explore-btn">
             Explore Project
           </button>
         </div>
@@ -26,35 +25,19 @@ const Home = () => {
       <div className="container py-5">
         <div className="row g-4 text-center">
 
-          <div className="col-md-4">
-            <div className="p-4 rounded-4 info-box shadow-lg zoom-card">
-              <div className="fs-1 mb-2">👩‍💻</div>
-              <h3 className="fw-bold text-primary">React</h3>
-              <p className="mb-0 text-muted">
-                Modern component-based architecture
-              </p>
+          {[
+            { icon: "👩‍💻", title: "React", desc: "Modern component-based architecture" },
+            { icon: "🧱", title: "Bootstrap", desc: "Responsive UI with ready-made components" },
+            { icon: "🚀", title: "Fast Setup", desc: "Clean structure ready for scaling" },
+          ].map((item, i) => (
+            <div className="col-md-4" key={i}>
+              <div className="p-4 rounded-4 info-box shadow-lg zoom-card hover-bg">
+                <div className="fs-1 mb-2">{item.icon}</div>
+                <h3 className="fw-bold">{item.title}</h3>
+                <p className="mb-0">{item.desc}</p>
+              </div>
             </div>
-          </div>
-
-          <div className="col-md-4">
-            <div className="p-4 rounded-4 info-box shadow-lg zoom-card">
-              <div className="fs-1 mb-2">🧱</div>
-              <h3 className="fw-bold text-primary">Bootstrap</h3>
-              <p className="mb-0 text-muted">
-                Responsive UI with ready-made components
-              </p>
-            </div>
-          </div>
-
-          <div className="col-md-4">
-            <div className="p-4 rounded-4 info-box shadow-lg zoom-card">
-              <div className="fs-1 mb-2">🚀</div>
-              <h3 className="fw-bold text-primary">Fast Setup</h3>
-              <p className="mb-0 text-muted">
-                Clean structure ready for scaling
-              </p>
-            </div>
-          </div>
+          ))}
 
         </div>
       </div>
@@ -63,41 +46,21 @@ const Home = () => {
       <div className="container pb-5">
         <div className="row g-4 text-center">
 
-          <div className="col-md-4">
-            <div className="card h-100 shadow-lg border-0 zoom-card">
-              <div className="card-body">
-                <div className="fs-1 text-primary mb-3">🎨</div>
-                <h5 className="fw-semibold">Colorful Design</h5>
-                <p className="text-muted">
-                  Using Bootstrap utility colors for a vibrant UI.
-                </p>
+          {[
+            { icon: "🎨", title: "Colorful Design", desc: "Using Bootstrap utility colors for a vibrant UI." },
+            { icon: "⚙️", title: "Interactive Elements", desc: "Smooth hover and click interactions." },
+            { icon: "🚀", title: "Smooth Flow", desc: "Simple navigation and user-friendly experience." },
+          ].map((item, i) => (
+            <div className="col-md-4" key={i}>
+              <div className="card h-100 shadow-lg border-0 zoom-card hover-bg">
+                <div className="card-body">
+                  <div className="fs-1 mb-3">{item.icon}</div>
+                  <h5 className="fw-semibold">{item.title}</h5>
+                  <p>{item.desc}</p>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="col-md-4">
-            <div className="card h-100 shadow-lg border-0 zoom-card">
-              <div className="card-body">
-                <div className="fs-1 text-primary mb-3">⚙️</div>
-                <h5 className="fw-semibold">Interactive Elements</h5>
-                <p className="text-muted">
-                  Spinners, hover effects, and clean layouts.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="col-md-4">
-            <div className="card h-100 shadow-lg border-0 zoom-card">
-              <div className="card-body">
-                <div className="fs-1 text-primary mb-3">🚀</div>
-                <h5 className="fw-semibold">Smooth Flow</h5>
-                <p className="text-muted">
-                  Simple navigation and user-friendly experience.
-                </p>
-              </div>
-            </div>
-          </div>
+          ))}
 
         </div>
       </div>
@@ -114,45 +77,64 @@ const Home = () => {
 
       {/* Styles */}
       <style>{`
-  .home-dark-bg {
-    background: rgba(47, 47, 51, 0.92); /* رمادي غامق بشفافية */
-  }
+        .home-dark-bg {
+          background: rgba(47, 47, 51, 0.92);
+        }
 
-  .hero-section {
-    background: linear-gradient(
-      135deg,
-      #3a5fa8,
-      #2f4f8f
-    ); /* أزرق هادي أنيق */
-  }
+        .hero-section {
+          background: linear-gradient(135deg, #3a5fa8, #2f4f8f);
+        }
 
-  .info-box {
-    background-color: #ffffff;
-    color: #000;
-  }
+        .info-box {
+          background-color: #ffffff;
+          color: #000;
+          transition: all 0.35s ease;
+        }
 
-  .footer-dark {
-    background-color: rgba(31, 31, 34, 0.95);
-  }
+        .footer-dark {
+          background-color: rgba(31, 31, 34, 0.95);
+        }
 
-  .zoom-card,
-  .zoom-click {
-    cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
+        .zoom-card,
+        .zoom-click {
+          cursor: pointer;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
 
-  .zoom-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 30px rgba(0,0,0,0.35);
-  }
+        .zoom-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+        }
 
-  .zoom-card:active,
-  .zoom-click:active {
-    transform: scale(0.97);
-  }
-`}</style>
+        .zoom-card:active,
+        .zoom-click:active {
+          transform: scale(0.97);
+        }
 
-      
+        /* 👇 Hover = نفس لون الباك جراوند */
+        .hover-bg:hover {
+          background: rgba(47, 47, 51, 0.92);
+          color: #fff;
+        }
+
+        .hover-bg:hover h3,
+        .hover-bg:hover h5,
+        .hover-bg:hover p {
+          color: #fff;
+        }
+
+        /* Explore Button */
+        .explore-btn {
+          transition: all 0.3s ease;
+        }
+
+        .explore-btn:hover {
+          background-color: #000;
+          color: #fff;
+          border-color: #000;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+      `}</style>
     </div>
   );
 };
