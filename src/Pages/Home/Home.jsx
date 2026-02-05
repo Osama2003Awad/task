@@ -1,140 +1,186 @@
+import { useNavigate } from "react-router-dom";
+
 const Home = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="home-dark-bg">
-      {/* Hero Section */}
-      <div className="hero-section text-white py-5">
-        <div className="container text-center">
-          <h1 className="fw-bold display-5 mb-3">
-            Welcome to MyApp 🚀
+    <div className="relative bg-zinc-900 text-white overflow-hidden">
+
+      {/* Background */}
+      <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute top-1/3 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
+
+      {/* HERO */}
+      <section className="relative z-10 min-h-[70vh] flex items-center justify-center px-6">
+        <div className="max-w-3xl text-center">
+          <h1 className="text-5xl font-semibold leading-tight mb-6">
+            Build digital experiences<br />
+            that actually matter.
           </h1>
-          <p className="fs-5 mb-4 text-white-50">
-            Colorful and interactive React application built with Bootstrap
+
+          <p className="text-zinc-400 text-lg mb-10">
+            A modern platform designed to help you grow, scale,
+            and deliver better products with confidence.
           </p>
 
-          <div className="d-flex justify-content-center mb-4">
-            <div className="spinner-border text-light" role="status" />
-          </div>
+          <div className="flex justify-center gap-4">
+            <button
+              onClick={() => navigate("/services")}
+              className="bg-blue-600 px-6 py-3 rounded-lg font-medium
+                         transition hover:bg-blue-700"
+            >
+              Explore Services
+            </button>
 
-          <button className="btn btn-light btn-lg px-4 zoom-click explore-btn">
-            Explore Project
+            <button
+              onClick={() => navigate("/about")}
+              className="border border-zinc-700 px-6 py-3 rounded-lg
+                         text-zinc-300 transition hover:bg-zinc-800"
+            >
+              Learn More
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          {[
+            {
+              title: "Clean Architecture",
+              text: "A scalable structure that keeps your codebase organized."
+            },
+            {
+              title: "Performance First",
+              text: "Optimized for speed and smooth user experience."
+            },
+            {
+              title: "Modern UI/UX",
+              text: "Thoughtfully designed interfaces with subtle motion."
+            },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="group p-8 rounded-xl bg-zinc-800
+                         border border-zinc-700 cursor-pointer
+                         transition-all duration-300
+                         hover:bg-blue-600/10 hover:border-blue-500/50
+                         hover:-translate-y-1"
+            >
+              <h3 className="text-xl font-semibold mb-3
+                             transition-colors duration-300
+                             group-hover:text-blue-400">
+                {item.title}
+              </h3>
+              <p className="text-zinc-400 text-sm
+                            transition-colors duration-300
+                            group-hover:text-zinc-200">
+                {item.text}
+              </p>
+            </div>
+          ))}
+
+        </div>
+      </section>
+
+      {/* NAV SECTIONS */}
+      <section className="relative z-10 bg-zinc-950 py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-3xl font-semibold text-center mb-12">
+            Navigate the platform
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            {/* ABOUT */}
+            <div
+              onClick={() => navigate("/about")}
+              className="group cursor-pointer p-8 rounded-xl bg-zinc-900
+                         border border-zinc-700
+                         transition-all duration-300
+                         hover:bg-blue-600/10 hover:border-blue-500/60
+                         hover:-translate-y-1"
+            >
+              <h4 className="text-lg font-medium mb-2
+                             transition-colors duration-300
+                             group-hover:text-blue-400">
+                About
+              </h4>
+              <p className="text-zinc-400 text-sm
+                            transition-colors duration-300
+                            group-hover:text-zinc-200">
+                Learn more about our vision and values.
+              </p>
+            </div>
+
+            {/* SERVICES */}
+            <div
+              onClick={() => navigate("/services")}
+              className="group cursor-pointer p-8 rounded-xl bg-zinc-900
+                         border border-zinc-700
+                         transition-all duration-300
+                         hover:bg-green-600/10 hover:border-green-500/60
+                         hover:-translate-y-1"
+            >
+              <h4 className="text-lg font-medium mb-2
+                             transition-colors duration-300
+                             group-hover:text-green-400">
+                Services
+              </h4>
+              <p className="text-zinc-400 text-sm
+                            transition-colors duration-300
+                            group-hover:text-zinc-200">
+                Explore what we can build for you.
+              </p>
+            </div>
+
+            {/* CONTACT CARD */}
+            <div
+              onClick={() => navigate("/contact")}
+              className="group cursor-pointer p-8 rounded-xl bg-zinc-900
+                         border border-zinc-700
+                         transition-all duration-300
+                         hover:bg-purple-600/10 hover:border-purple-500/60
+                         hover:-translate-y-1"
+            >
+              <h4 className="text-lg font-medium mb-2
+                             transition-colors duration-300
+                             group-hover:text-purple-400">
+                Contact
+              </h4>
+              <p className="text-zinc-400 text-sm
+                            transition-colors duration-300
+                            group-hover:text-zinc-200">
+                Get in touch and start the conversation.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT BOTTOM SECTION */}
+      <section className="relative z-10 py-24 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-semibold mb-4">
+            Ready to talk?
+          </h2>
+          <p className="text-zinc-400 mb-10">
+            We’d love to hear from you. Let’s build something great together.
+          </p>
+
+          <button
+            onClick={() => navigate("/contact")}
+            className="bg-purple-600 px-8 py-4 rounded-lg font-medium
+                       transition hover:bg-purple-700 hover:scale-105"
+          >
+            Contact Us
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* Info Section */}
-      <div className="container py-5">
-        <div className="row g-4 text-center">
-
-          {[
-            { icon: "👩‍💻", title: "React", desc: "Modern component-based architecture" },
-            { icon: "🧱", title: "Bootstrap", desc: "Responsive UI with ready-made components" },
-            { icon: "🚀", title: "Fast Setup", desc: "Clean structure ready for scaling" },
-          ].map((item, i) => (
-            <div className="col-md-4" key={i}>
-              <div className="p-4 rounded-4 info-box shadow-lg zoom-card hover-bg">
-                <div className="fs-1 mb-2">{item.icon}</div>
-                <h3 className="fw-bold">{item.title}</h3>
-                <p className="mb-0">{item.desc}</p>
-              </div>
-            </div>
-          ))}
-
-        </div>
-      </div>
-
-      {/* Cards Section */}
-      <div className="container pb-5">
-        <div className="row g-4 text-center">
-
-          {[
-            { icon: "🎨", title: "Colorful Design", desc: "Using Bootstrap utility colors for a vibrant UI." },
-            { icon: "⚙️", title: "Interactive Elements", desc: "Smooth hover and click interactions." },
-            { icon: "🚀", title: "Smooth Flow", desc: "Simple navigation and user-friendly experience." },
-          ].map((item, i) => (
-            <div className="col-md-4" key={i}>
-              <div className="card h-100 shadow-lg border-0 zoom-card hover-bg">
-                <div className="card-body">
-                  <div className="fs-1 mb-3">{item.icon}</div>
-                  <h5 className="fw-semibold">{item.title}</h5>
-                  <p>{item.desc}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="footer-dark text-center py-4">
-        <p className="mb-1 fw-semibold text-white">
-          Built with React & Bootstrap
-        </p>
-        <small className="text-white-50">
-          Front-End Practice Project
-        </small>
-      </div>
-
-      {/* Styles */}
-      <style>{`
-        .home-dark-bg {
-          background: rgba(47, 47, 51, 0.92);
-        }
-
-        .hero-section {
-          background: linear-gradient(135deg, #3a5fa8, #2f4f8f);
-        }
-
-        .info-box {
-          background-color: #ffffff;
-          color: #000;
-          transition: all 0.35s ease;
-        }
-
-        .footer-dark {
-          background-color: rgba(31, 31, 34, 0.95);
-        }
-
-        .zoom-card,
-        .zoom-click {
-          cursor: pointer;
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .zoom-card:hover {
-          transform: translateY(-6px);
-          box-shadow: 0 14px 30px rgba(0,0,0,0.35);
-        }
-
-        .zoom-card:active,
-        .zoom-click:active {
-          transform: scale(0.97);
-        }
-
-        /* 👇 Hover = نفس لون الباك جراوند */
-        .hover-bg:hover {
-          background: rgba(47, 47, 51, 0.92);
-          color: #fff;
-        }
-
-        .hover-bg:hover h3,
-        .hover-bg:hover h5,
-        .hover-bg:hover p {
-          color: #fff;
-        }
-
-        /* Explore Button */
-        .explore-btn {
-          transition: all 0.3s ease;
-        }
-
-        .explore-btn:hover {
-          background-color: #000;
-          color: #fff;
-          border-color: #000;
-          box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-        }
-      `}</style>
     </div>
   );
 };

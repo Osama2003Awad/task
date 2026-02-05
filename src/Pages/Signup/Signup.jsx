@@ -1,143 +1,109 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-const Signup = () => {
+const SignUp = () => {
   const navigate = useNavigate();
 
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [rePassword, setRePassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSignUp = (e) => {
+    e.preventDefault();
+
+    if (password !== rePassword) {
+      setError("Passwords do not match");
+      return;
+    }
+
+    setError("");
+    localStorage.setItem("isLoggedIn", "true");
+    navigate("/");
+  };
+
   return (
-    <div className="signup-dark-bg min-vh-100 d-flex align-items-center justify-content-center">
-      <div className="container">
-        <div className="row justify-content-center">
-          <div className="col-md-6 col-lg-5">
+    <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">
+      <div className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl px-8 py-10 text-white">
 
-            <div className="card border-0 shadow-lg rounded-4 overflow-hidden zoom-card">
+        <h1 className="text-3xl font-semibold text-center mb-8">
+          Create Account
+        </h1>
 
-              {/* Header */}
-              <div className="signup-hero text-white text-center py-4">
-                <h3 className="fw-bold mb-1">Create Account</h3>
-                <p className="mb-0 small text-white-50">
-                  Join us and start your journey
-                </p>
-              </div>
+        <form onSubmit={handleSignUp} className="flex flex-col gap-5">
 
-              {/* Body */}
-              <div className="card-body p-4 bg-white">
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    navigate("/home");
-                  }}
-                >
-                  <div className="mb-3">
-                    <label className="form-label fw-semibold">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control form-control-lg"
-                      placeholder="Enter your full name"
-                      required
-                    />
-                  </div>
-
-                  <div className="mb-3">
-                    <label className="form-label fw-semibold">
-                      Email address
-                    </label>
-                    <input
-                      type="email"
-                      className="form-control form-control-lg"
-                      placeholder="Enter your email"
-                      required
-                    />
-                  </div>
-
-                  <div className="mb-3">
-                    <label className="form-label fw-semibold">
-                      Password
-                    </label>
-                    <input
-                      type="password"
-                      className="form-control form-control-lg"
-                      placeholder="Create a password"
-                      required
-                    />
-                  </div>
-
-                  <div className="mb-4">
-                    <label className="form-label fw-semibold">
-                      Confirm Password
-                    </label>
-                    <input
-                      type="password"
-                      className="form-control form-control-lg"
-                      placeholder="Confirm your password"
-                      required
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="btn btn-primary btn-lg w-100 zoom-click"
-                  >
-                    Sign Up
-                  </button>
-                </form>
-              </div>
-
-              {/* Footer */}
-              <div className="text-center py-3 bg-light border-top">
-                <span className="text-muted me-1">
-                  Already have an account?
-                </span>
-                <Link
-                  to="/"
-                  className="fw-semibold text-primary text-decoration-none"
-                >
-                  Login
-                </Link>
-              </div>
-
-            </div>
-
+          <div className="flex flex-col gap-1">
+            <label className="text-sm text-zinc-400">Full Name</label>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="bg-zinc-800 px-4 py-3 rounded
+                         focus:outline-none focus:ring-2 focus:ring-green-600"
+            />
           </div>
-        </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="text-sm text-zinc-400">Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="bg-zinc-800 px-4 py-3 rounded
+                         focus:outline-none focus:ring-2 focus:ring-green-600"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="text-sm text-zinc-400">Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="bg-zinc-800 px-4 py-3 rounded
+                         focus:outline-none focus:ring-2 focus:ring-green-600"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="text-sm text-zinc-400">Re-Password</label>
+            <input
+              type="password"
+              value={rePassword}
+              onChange={(e) => setRePassword(e.target.value)}
+              className="bg-zinc-800 px-4 py-3 rounded
+                         focus:outline-none focus:ring-2 focus:ring-green-600"
+            />
+          </div>
+
+          {error && (
+            <p className="text-red-400 text-sm text-center">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="mt-2 bg-green-600 py-3 rounded font-medium
+                       hover:bg-green-700 transition"
+          >
+            Create Account
+          </button>
+        </form>
+
+        <p className="text-center text-zinc-400 text-sm mt-6">
+          Already have an account?{" "}
+          <span
+            onClick={() => navigate("/login")}
+            className="text-blue-400 cursor-pointer hover:underline"
+          >
+            Login
+          </span>
+        </p>
+
       </div>
-
-      {/* Styles */}
-      <style>{`
-        .signup-dark-bg {
-          background: rgba(47, 47, 51, 0.92); /* نفس Home & Login */
-        }
-
-        .signup-hero {
-          background: linear-gradient(
-            135deg,
-            #3a5fa8,
-            #2f4f8f
-          ); /* نفس الأزرق الهادي */
-        }
-
-        .zoom-card,
-        .zoom-click {
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .zoom-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 14px 30px rgba(0,0,0,0.35);
-        }
-
-        .zoom-card:active,
-        .zoom-click:active {
-          transform: scale(0.97);
-        }
-
-        .form-control:focus {
-          box-shadow: 0 0 0 0.2rem rgba(58, 95, 168, 0.25);
-        }
-      `}</style>
     </div>
   );
 };
 
-export default Signup;
+export default SignUp;

@@ -1,117 +1,86 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 const Login = () => {
   const navigate = useNavigate();
 
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+
+    // Login شكلي
+    localStorage.setItem("isLoggedIn", "true");
+    navigate("/");
+  };
+
   return (
-    <div className="login-dark-bg min-vh-100 d-flex align-items-center justify-content-center">
-      <div className="container">
-        <div className="row justify-content-center">
-          <div className="col-md-5 col-lg-4">
+    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-black
+                    flex items-center justify-center px-4">
 
-            <div className="card border-0 shadow-lg rounded-4 overflow-hidden zoom-card">
+      <div className="w-full max-w-md bg-zinc-900/80 backdrop-blur
+                      border border-zinc-800 rounded-2xl px-8 py-10
+                      shadow-2xl text-white">
 
-              {/* Header */}
-              <div className="login-hero text-white text-center py-4">
-                <h3 className="fw-bold mb-1">Welcome Back</h3>
-                <p className="mb-0 small text-white-50">
-                  Login to your dashboard
-                </p>
-              </div>
-
-              {/* Body */}
-              <div className="card-body p-4 bg-white">
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    navigate("/home");
-                  }}
-                >
-                  <div className="mb-3">
-                    <label className="form-label fw-semibold">
-                      Email address
-                    </label>
-                    <input
-                      type="email"
-                      className="form-control form-control-lg"
-                      placeholder="Enter your email"
-                      required
-                    />
-                  </div>
-
-                  <div className="mb-4">
-                    <label className="form-label fw-semibold">
-                      Password
-                    </label>
-                    <input
-                      type="password"
-                      className="form-control form-control-lg"
-                      placeholder="Enter your password"
-                      required
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="btn btn-primary btn-lg w-100 zoom-click"
-                  >
-                    Login
-                  </button>
-                </form>
-              </div>
-
-              {/* Footer */}
-              <div className="text-center py-3 bg-light border-top">
-                <span className="text-muted me-1">
-                  Don’t have an account?
-                </span>
-                <Link
-                  to="/signup"
-                  className="fw-semibold text-primary text-decoration-none"
-                >
-                  Sign Up
-                </Link>
-              </div>
-
-            </div>
-
-          </div>
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-semibold">Welcome Back</h1>
+          <p className="text-zinc-400 text-sm mt-2">
+            Login to continue to your account
+          </p>
         </div>
+
+        {/* Form */}
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
+
+          <div>
+            <label className="text-sm text-zinc-400">Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="mt-1 w-full bg-zinc-950 border border-zinc-800
+                         px-4 py-3 rounded-lg
+                         focus:outline-none focus:border-blue-500 transition"
+            />
+          </div>
+
+          <div>
+            <label className="text-sm text-zinc-400">Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="mt-1 w-full bg-zinc-950 border border-zinc-800
+                         px-4 py-3 rounded-lg
+                         focus:outline-none focus:border-blue-500 transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="mt-4 bg-blue-600 py-3 rounded-lg font-medium
+                       hover:bg-blue-700 transition"
+          >
+            Login
+          </button>
+        </form>
+
+        {/* Footer */}
+        <p className="text-center text-zinc-400 text-sm mt-6">
+          Don’t have an account?{" "}
+          <span
+            onClick={() => navigate("/signup")}
+            className="text-blue-400 cursor-pointer hover:underline"
+          >
+            Sign up
+          </span>
+        </p>
+
       </div>
-
-      {/* Styles */}
-      <style>{`
-        .login-dark-bg {
-          background: rgba(47, 47, 51, 0.92); /* نفس الهوم */
-        }
-
-        .login-hero {
-          background: linear-gradient(
-            135deg,
-            #3a5fa8,
-            #2f4f8f
-          ); /* نفس الأزرق */
-        }
-
-        .zoom-card,
-        .zoom-click {
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .zoom-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 14px 30px rgba(0,0,0,0.35);
-        }
-
-        .zoom-card:active,
-        .zoom-click:active {
-          transform: scale(0.97);
-        }
-
-        .form-control:focus {
-          box-shadow: 0 0 0 0.2rem rgba(58, 95, 168, 0.25);
-        }
-      `}</style>
     </div>
   );
 };
