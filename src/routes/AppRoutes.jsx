@@ -1,25 +1,18 @@
 import { Routes, Route } from "react-router-dom";
-
-/* Layout */
 import MainLayout from "../components/layout/MainLayout";
-
-/* Pages */
 import Home from "../Pages/Home/Home";
 import Services from "../Pages/Services/Services";
 import About from "../Pages/About/About";
 import Contact from "../Pages/Contact/Contact";
-
-/* Services Pages */
 import Web from "../Pages/Web/Web";
 import Uiux from "../Pages/Uiux/Uiux";
 import Ai from "../Pages/Ai/Ai";
 import Data from "../Pages/Data/Data";
 import Marketing from "../Pages/Marketing/Marketing";
 import Consulting from "../Pages/Consulting/Consulting";
-
-/* Auth */
 import Login from "../Pages/Login/Login";
 import Signup from "../Pages/Signup/Signup";
+import NotFound from "../Pages/NotFound/NotFound";
 
 const AppRoutes = () => {
   return (
@@ -45,6 +38,7 @@ const AppRoutes = () => {
         {/* Other pages */}
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
 
     </Routes>
