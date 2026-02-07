@@ -10,7 +10,6 @@ const Login = () => {
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // Login شكلي
     localStorage.setItem("isLoggedIn", "true");
     navigate("/");
   };
@@ -23,17 +22,15 @@ const Login = () => {
                       border border-zinc-800 rounded-2xl px-8 py-10
                       shadow-2xl text-white">
 
-        {/* Header */}
+        
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-semibold">Welcome Back</h1>
+          <h1 className="text-3xl font-semibold">Welcome</h1>
           <p className="text-zinc-400 text-sm mt-2">
             Login to continue to your account
           </p>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleLogin} className="flex flex-col gap-4">
-
           <div>
             <label className="text-sm text-zinc-400">Email</label>
             <input

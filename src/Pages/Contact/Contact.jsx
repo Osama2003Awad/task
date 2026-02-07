@@ -48,7 +48,7 @@ const Contact = () => {
                 Phone
               </h3>
               <p className="text-zinc-400 transition-colors group-hover:text-zinc-200">
-                +1 (234) 567-890
+                +2(0212134515)
               </p>
             </div>
 

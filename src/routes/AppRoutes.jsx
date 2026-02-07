@@ -1,67 +1,53 @@
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
+/* Layout */
+import MainLayout from "../components/layout/MainLayout";
+
+/* Pages */
 import Home from "../Pages/Home/Home";
-import About from "../Pages/About/About";
 import Services from "../Pages/Services/Services";
+import About from "../Pages/About/About";
 import Contact from "../Pages/Contact/Contact";
 
-import Login from "../Pages/Login/Login";
-import SignUp from "../Pages/Signup/Signup";
+/* Services Pages */
+import Web from "../Pages/Web/Web";
+import Uiux from "../Pages/Uiux/Uiux";
+import Ai from "../Pages/Ai/Ai";
+import Data from "../Pages/Data/Data";
+import Marketing from "../Pages/Marketing/Marketing";
+import Consulting from "../Pages/Consulting/Consulting";
 
-import Navbar from "../components/layout/Navbar/Navbar";
+/* Auth */
+import Login from "../Pages/Login/Login";
+import Signup from "../Pages/Signup/Signup";
 
 const AppRoutes = () => {
-  const isLoggedIn = localStorage.getItem("isLoggedIn");
-  const location = useLocation();
-
   return (
-    <>
-      {/* Navbar تظهر بعد اللوجين فقط */}
-      {isLoggedIn &&
-        location.pathname !== "/login" &&
-        location.pathname !== "/signup" && <Navbar />}
+    <Routes>
 
-      <Routes>
-        {/* LOGIN */}
-        <Route
-          path="/login"
-          element={isLoggedIn ? <Navigate to="/" /> : <Login />}
-        />
+      {/* Auth pages (no navbar) */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
 
-        {/* SIGN UP */}
-        <Route
-          path="/signup"
-          element={isLoggedIn ? <Navigate to="/" /> : <SignUp />}
-        />
+      {/* Pages with Navbar */}
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
 
-        {/* HOME */}
-        <Route
-          path="/"
-          element={isLoggedIn ? <Home /> : <Navigate to="/login" />}
-        />
+        {/* Services details */}
+        <Route path="/web" element={<Web />} />
+        <Route path="/uiux" element={<Uiux />} />
+        <Route path="/ai" element={<Ai />} />
+        <Route path="/data" element={<Data />} />
+        <Route path="/marketing" element={<Marketing />} />
+        <Route path="/consulting" element={<Consulting />} />
 
-        {/* ABOUT */}
-        <Route
-          path="/about"
-          element={isLoggedIn ? <About /> : <Navigate to="/login" />}
-        />
+        {/* Other pages */}
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Route>
 
-        {/* SERVICES */}
-        <Route
-          path="/services"
-          element={isLoggedIn ? <Services /> : <Navigate to="/login" />}
-        />
-
-        {/* CONTACT */}
-        <Route
-          path="/contact"
-          element={isLoggedIn ? <Contact /> : <Navigate to="/login" />}
-        />
-
-        {/* FALLBACK */}
-        <Route path="*" element={<Navigate to="/login" />} />
-      </Routes>
-    </>
+    </Routes>
   );
 };
 

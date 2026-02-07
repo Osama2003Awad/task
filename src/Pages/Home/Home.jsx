@@ -1,17 +1,28 @@
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 const Home = () => {
   const navigate = useNavigate();
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    // تأخير بسيط قبل بداية الأنيميشن
+    setTimeout(() => setShow(true), 150);
+  }, []);
 
   return (
-    <div className="relative bg-zinc-900 text-white overflow-hidden">
+    <div className="relative bg-zinc-900 text-white overflow-hidden pt-24">
 
       {/* Background */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
       <div className="absolute top-1/3 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
 
       {/* HERO */}
-      <section className="relative z-10 min-h-[70vh] flex items-center justify-center px-6">
+      <section
+        className={`relative z-10 min-h-[70vh] flex items-center justify-center px-6
+        transition-all duration-[1100ms] ease-out
+        ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      >
         <div className="max-w-3xl text-center">
           <h1 className="text-5xl font-semibold leading-tight mb-6">
             Build digital experiences<br />
@@ -44,21 +55,24 @@ const Home = () => {
       </section>
 
       {/* FEATURES */}
-      <section className="relative z-10 max-w-7xl mx-auto px-6 pb-20">
+      <section
+        className={`relative z-10 max-w-7xl mx-auto px-6 pb-20
+        transition-all duration-[1100ms] ease-out delay-300
+        ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
           {[
             {
               title: "Clean Architecture",
-              text: "A scalable structure that keeps your codebase organized."
+              text: "A scalable structure that keeps your codebase organized.",
             },
             {
               title: "Performance First",
-              text: "Optimized for speed and smooth user experience."
+              text: "Optimized for speed and smooth user experience.",
             },
             {
               title: "Modern UI/UX",
-              text: "Thoughtfully designed interfaces with subtle motion."
+              text: "Thoughtfully designed interfaces with subtle motion.",
             },
           ].map((item, i) => (
             <div
@@ -81,20 +95,21 @@ const Home = () => {
               </p>
             </div>
           ))}
-
         </div>
       </section>
 
       {/* NAV SECTIONS */}
-      <section className="relative z-10 bg-zinc-950 py-20">
+      <section
+        className={`relative z-10 bg-zinc-950 py-20
+        transition-all duration-[1100ms] ease-out delay-600
+        ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      >
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-3xl font-semibold text-center mb-12">
             Navigate the platform
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-            {/* ABOUT */}
             <div
               onClick={() => navigate("/about")}
               className="group cursor-pointer p-8 rounded-xl bg-zinc-900
@@ -115,7 +130,6 @@ const Home = () => {
               </p>
             </div>
 
-            {/* SERVICES */}
             <div
               onClick={() => navigate("/services")}
               className="group cursor-pointer p-8 rounded-xl bg-zinc-900
@@ -136,7 +150,6 @@ const Home = () => {
               </p>
             </div>
 
-            {/* CONTACT CARD */}
             <div
               onClick={() => navigate("/contact")}
               className="group cursor-pointer p-8 rounded-xl bg-zinc-900
@@ -156,13 +169,16 @@ const Home = () => {
                 Get in touch and start the conversation.
               </p>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* CONTACT BOTTOM SECTION */}
-      <section className="relative z-10 py-24 px-6">
+      {/* CONTACT BOTTOM */}
+      <section
+        className={`relative z-10 py-24 px-6
+        transition-all duration-[1100ms] ease-out delay-900
+        ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      >
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl font-semibold mb-4">
             Ready to talk?
