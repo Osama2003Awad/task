@@ -13,14 +13,19 @@ import Consulting from "../Pages/Consulting/Consulting";
 import Login from "../Pages/Login/Login";
 import Signup from "../Pages/Signup/Signup";
 import NotFound from "../Pages/NotFound/NotFound";
+import ChooseRole from "../Pages/ChooseRole/ChooseRole";
+import LoginUser from "../Pages/LoginUser/LoginUser";
+import LoginAdmin from "../Pages/LoginAdmin/LoginAdmin";
 
 const AppRoutes = () => {
   return (
     <Routes>
 
       {/* Auth pages (no navbar) */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
+     <Route path="/login" element={<ChooseRole />} />
+<Route path="/login/user" element={<LoginUser />} />
+<Route path="/login/admin" element={<LoginAdmin />} />
+<Route path="/signup" element={<Signup />} />
 
       {/* Pages with Navbar */}
       <Route element={<MainLayout />}>
@@ -38,8 +43,10 @@ const AppRoutes = () => {
         {/* Other pages */}
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
       </Route>
+
+      {/* Not Found (NO Navbar) */}
+      <Route path="*" element={<NotFound />} />
 
     </Routes>
   );
